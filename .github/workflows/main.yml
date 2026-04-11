@@ -86,14 +86,19 @@ jobs:
           name: awtrix2_upgrade_firmware
           path: .pio/build/awtrix2_upgrade/firmware.bin
 
+      - name: Rename firmware files for release
+        run: |
+          cp .pio/build/ulanzi/firmware.bin ulanzi_TC001_${{ steps.version_number.outputs.firmware_version }}.bin
+          cp .pio/build/awtrix2_upgrade/firmware.bin awtrix2_upgrade_${{ steps.version_number.outputs.firmware_version }}.bin
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version_number.outputs.firmware_version }}
           name: Release ${{ steps.version_number.outputs.firmware_version }}
           files: |
-            .pio/build/ulanzi/firmware.bin
-            .pio/build/awtrix2_upgrade/firmware.bin
+            ulanzi_TC001_${{ steps.version_number.outputs.firmware_version }}.bin
+            awtrix2_upgrade_${{ steps.version_number.outputs.firmware_version }}.bin
 
       - name: Commit
         id: commit
