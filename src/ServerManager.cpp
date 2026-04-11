@@ -269,6 +269,12 @@ void ServerManager_::setup()
         mws.addOption("MQTT SSL", MQTT_SSL);
         mws.addOption("MQTT SSL Verify", MQTT_SSL_VERIFY);
         mws.addHTML(mqtt_ca_html, "mqtt_ca");
+        mws.addOptionBox("Apps");
+        mws.addOption("Show Time", SHOW_TIME);
+        mws.addOption("Show Date", SHOW_DATE);
+        mws.addOption("Show Temperature", SHOW_TEMP);
+        mws.addOption("Show Humidity", SHOW_HUM);
+        mws.addOption("Show Battery", SHOW_BAT);
         mws.addOptionBox("Time");
         mws.addOption("NTP Server", NTP_SERVER);
         mws.addOption("Timezone", NTP_TZ);
@@ -406,6 +412,16 @@ void ServerManager_::loadSettings()
             MQTT_SSL = doc["MQTT SSL"].as<bool>();
         if (doc.containsKey("MQTT SSL Verify"))
             MQTT_SSL_VERIFY = doc["MQTT SSL Verify"].as<bool>();
+        if (doc.containsKey("Show Time"))
+            SHOW_TIME = doc["Show Time"].as<bool>();
+        if (doc.containsKey("Show Date"))
+            SHOW_DATE = doc["Show Date"].as<bool>();
+        if (doc.containsKey("Show Temperature"))
+            SHOW_TEMP = doc["Show Temperature"].as<bool>();
+        if (doc.containsKey("Show Humidity"))
+            SHOW_HUM = doc["Show Humidity"].as<bool>();
+        if (doc.containsKey("Show Battery"))
+            SHOW_BAT = doc["Show Battery"].as<bool>();
         NET_IP = doc["Local IP"].as<String>();
         NET_GW = doc["Gateway"].as<String>();
         NET_SN = doc["Subnet"].as<String>();
