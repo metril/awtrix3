@@ -70,7 +70,7 @@ function createLametricLink(){const e=document.getElementById("lametric-iconID")
 static const char mqtt_ca_html[] PROGMEM = R"EOF(
 <div id="mqtt-ca-section" style="margin-top:10px;">
   <label><b>CA Certificate</b></label>
-  <p id="mqtt-ca-status" style="font-size:0.9em;color:#888;">Checking...</p>
+  <p id="mqtt-ca-status" style="font-size:0.9em;color:#888;">No custom CA (using built-in bundle)</p>
   <input type="file" id="mqtt-ca-file" accept=".pem,.crt,.cer" style="display:none;">
   <div style="display:flex;gap:5px;">
     <button type="button" class="btn" onclick="document.getElementById('mqtt-ca-file').click()">Upload CA Cert</button>
@@ -78,7 +78,7 @@ static const char mqtt_ca_html[] PROGMEM = R"EOF(
   </div>
 </div>
 <script>
-function checkMqttCa(){fetch('/api/mqtt_ca').then(r=>r.text()).then(t=>{var s=document.getElementById('mqtt-ca-status'),d=document.getElementById('mqtt-ca-delete');if(t==='installed'){s.textContent='Custom CA certificate installed';s.style.color='#4CAF50';d.style.display='inline-block';}else{s.textContent='No custom CA (using built-in bundle)';s.style.color='#888';d.style.display='none';}});}
+function checkMqttCa(){fetch('/api/mqtt_ca').then(r=>r.text()).then(t=>{var s=document.getElementById('mqtt-ca-status'),d=document.getElementById('mqtt-ca-delete');if(t==='installed'){s.textContent='Custom CA certificate installed';s.style.color='#4CAF50';d.style.display='inline-block';}else{s.textContent='No custom CA (using built-in bundle)';s.style.color='#888';d.style.display='none';}}).catch(()=>{});}
 function deleteMqttCa(){if(confirm('Remove custom CA certificate?')){fetch('/api/mqtt_ca',{method:'DELETE'}).then(()=>checkMqttCa());}}
 document.getElementById('mqtt-ca-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;var fd=new FormData();fd.append('file',f,'mqtt_ca.pem');fetch('/edit',{method:'POST',body:fd}).then(r=>{if(r.ok){checkMqttCa();alert('CA certificate uploaded. Reboot to apply.');}else{alert('Upload failed');}});this.value='';});
 checkMqttCa();
