@@ -31,7 +31,7 @@ The JSON object has the following properties:
 | `min_battery` | integer | Calibrates the minimum battery measurement by the given raw value. You will get that from the stats api | `475` |
 | `max_battery` | integer | Calibrates the maximum battery measurement by the given raw value. You will get that from the stats api | `665` |
 | `ha_prefix` | string | Sets the prefix for Homassistant discovery | `homeassistant` |
-| `background_effect` | string | Sets an [effect](https://blueforcer.github.io/awtrix3/#/effects) as global background layer | - |
+| `background_effect` | string | Sets an [effect](https://metril.github.io/awtrix3/#/effects) as global background layer | - |
 | `stats_interval` | integer | Sets the interval in milliseconds when awtrix should send its stats to HA and MQTT | 10000 |
 | `debug_mode` | boolean | Enables serial debug outputs. | false |
 | `dfplayer` | boolean | Enables DFPLayer for Awtrix2_conversation builds. | false |

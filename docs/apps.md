@@ -4,42 +4,42 @@ The native Time app offers extensive customization options. Almost everything ca
 The time format can be customized to your preferences. By default, it is set to `HH:mm`.   
 If the selected format doesn't fit on the screen, it will automatically revert to this default.   
 You might notice some lines at the bottom of the screen. These lines represent the weekdays, with the current day highlighted brighter. It is also possible to deactive this weekday bar.  
-You can also customize the colors for the calendar icon, the weekday bar and also the textcolor with the [SettingsAPI](https://blueforcer.github.io/awtrix3/#/api?id=change-settings) or the mobile App.    
+You can also customize the colors for the calendar icon, the weekday bar and also the textcolor with the [SettingsAPI](https://metril.github.io/awtrix3/#/api?id=change-settings) or the mobile App.    
 
 The `TMODE` setting determines the layout and style of the Time App. 
 
  **TMODE=0**  
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/TMODE0.png" style="max-height:70px;">  
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/TMODE0.png" style="max-height:70px;">  
 Displays the time along with a weekday bar at the bottom of the screen.  
   
 **TMODE=1**  
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/TMODE1.png" style="max-height:70px;">   
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/TMODE1.png" style="max-height:70px;">   
 Shows the time with the weekday bar on the bottom and a calendar box that highlights the current day of the month.  
 
 **TMODE=2**  
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/TMODE2.png" style="max-height:70px;">   
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/TMODE2.png" style="max-height:70px;">   
 Similar to `TMODE=1`, but places the weekday bar at the top.   
 
 **TMODE=3**  
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/TMODE3.png" style="max-height:70px;">   
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/TMODE3.png" style="max-height:70px;">   
 Displays the time with the weekday bar at the bottom and a different calendar icon.  
 
 **TMODE=4**  
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/TMODE4.png" style="max-height:70px;">   
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/TMODE4.png" style="max-height:70px;">   
 Similar to `TMODE=3`, but places the weekday bar at the top.    
 
 **TMODE=5**  
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/TMODE5.png" style="max-height:70px;">   
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/TMODE5.png" style="max-height:70px;">   
 Introduces a "big time" display, utilizing a large font for the time.  
 If a 32x8 GIF named `bigtime.gif` exists in the root directory, it will be played in the background.  
 Please note: Once the GIF is displayed in BigTime mode, it cannot be directly replaced because the file is in use.  
 To replace the icon, switch the mode to TMODE first, and then you'll be able to update the GIF.    
 If no GIF is found, the global textcolor is used.     
 
-[You can get some bigtime GIFs examples here](https://github.com/Blueforcer/awtrix3/tree/main/Bigtime_GIFs).   
+[You can get some bigtime GIFs examples here](https://github.com/metril/awtrix3/tree/main/Bigtime_GIFs).   
 
 **TMODE=6**  
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/TMODE6.png" style="max-height:70px;">   
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/TMODE6.png" style="max-height:70px;">   
 Displays the time in **binary format**:  
 The top row shows the hour, the middle row shows the minutes, and the bottom row shows the seconds.  
 Each row has six dots, where lit dots represent binary "1" and white dots represent binary "0".  
@@ -59,7 +59,7 @@ To read the time, convert the lit dots in each row to a decimal number.
 
 ---
 ## Date
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/DATE.png" style="max-height:100px;">  
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/DATE.png" style="max-height:100px;">  
 
 The Dateapp shows the current date of course. There are several dateformats 'DFORMAT' you can choose from:  
 
@@ -79,33 +79,33 @@ The Dateapp shows the current date of course. There are several dateformats 'DFO
 ---
 ## Temperature  
 
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/TEMP.png" style="max-height:100px;">  
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/TEMP.png" style="max-height:100px;">  
 
 The Temperature App displays the current reading from the integrated temperature sensor.  
 However, due to the sensor's placement inside the housing, the measurement may not be entirely accurate.   
 Factors such as the power board, LED matrix, brightness, color, and the number of lit pixels can affect the temperature reading.  
-For more precise messurement, you can utilize the [dev.json](https://blueforcer.github.io/awtrix3/#/dev) to calibrate the temperature with the `temp_offset` key. 
+For more precise messurement, you can utilize the [dev.json](https://metril.github.io/awtrix3/#/dev) to calibrate the temperature with the `temp_offset` key. 
 
 ---
 ## Humidity  
 
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/HUM.png" style="max-height:100px;">  
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/HUM.png" style="max-height:100px;">  
 
 The humidity App displays the current reading from the integrated humidity sensor.  
 However, due to the sensor's placement inside the housing, the measurement may not be entirely accurate.   
 Factors such as the power board, LED matrix, brightness, color, and the number of lit pixels can affect the humidity reading.  
-For more precise messurement, you can utilize the [dev.json](https://blueforcer.github.io/awtrix3/#/dev) to calibrate the temperature with the `hum_offset` key. 
+For more precise messurement, you can utilize the [dev.json](https://metril.github.io/awtrix3/#/dev) to calibrate the temperature with the `hum_offset` key. 
 
 ---
 ## Battery  
 
-<img src="https://raw.githubusercontent.com/Blueforcer/awtrix3/main/docs/assets/BAT.png" style="max-height:100px;">  
+<img src="https://raw.githubusercontent.com/metril/awtrix3/main/docs/assets/BAT.png" style="max-height:100px;">  
 
 The Battery App displays the current charge level of the integrated battery.  
 Due to differences in battery batches and the degradation of the cheap battery over time, you may need to calibrate it manually.
 
-1. Use the [Status API](https://blueforcer.github.io/awtrix3/#/api?id=status-retrieval) to retrieve the `bat_raw` readings.  
-2. Open the [dev.json](https://blueforcer.github.io/awtrix3/#/dev) file to configure the `min_battery` and `max_battery` values:  
+1. Use the [Status API](https://metril.github.io/awtrix3/#/api?id=status-retrieval) to retrieve the `bat_raw` readings.  
+2. Open the [dev.json](https://metril.github.io/awtrix3/#/dev) file to configure the `min_battery` and `max_battery` values:  
    - **`min_battery`**: Enter the `bat_raw` value when the battery is empty.  
    - **`max_battery`**: Enter the `bat_raw` value when the battery is fully charged.  
 
@@ -115,7 +115,7 @@ Due to differences in battery batches and the degradation of the cheap battery o
 
 Besides the native apps, AWTRIX3 is designed to integrate seamlessly with your smart home ecosystem, additional applications can be created using MQTT or HTTP requests.
 
-!> In AWTRIX, the term 'Custom Apps' does not refer to traditional smartphone apps that you download and install. Instead, in AWTRIX, CustomApps function more like dynamic pages that rotate within the Apploop rotation of the display. These pages do not store or execute their own logic; instead, they display content that is sent from an external system, such as a smarthome. This content must be transmitted using MQTT or HTTP protocols via the [CustomApp API](https://blueforcer.github.io/awtrix3/#/api?id=custom-apps-and-notifications).  
+!> In AWTRIX, the term 'Custom Apps' does not refer to traditional smartphone apps that you download and install. Instead, in AWTRIX, CustomApps function more like dynamic pages that rotate within the Apploop rotation of the display. These pages do not store or execute their own logic; instead, they display content that is sent from an external system, such as a smarthome. This content must be transmitted using MQTT or HTTP protocols via the [CustomApp API](https://metril.github.io/awtrix3/#/api?id=custom-apps-and-notifications).  
 It is important to note that all the logic for managing the content displayed in these CustomApps needs to be handled by your external system. AWTRIX only provides the platform for displaying the information. You have the flexibility to update the content shown on your CustomApps in real-time at any moment, making it a versatile tool for displaying personalized information in your smarthome setup.
 
 There are numerous benefits to this approach:

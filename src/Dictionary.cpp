@@ -12,7 +12,7 @@ const char State0[] PROGMEM = {"0"};
 const char State1[] PROGMEM = {"1"};
 
 // HA
-const char HAmanufacturer[] PROGMEM = {"Blueforcer"};
+const char HAmanufacturer[] PROGMEM = {"metril"};
 const char HAmodel[] PROGMEM = {"AWTRIX 3"};
 const char HAmatID[] PROGMEM = {"%s_mat"};
 const char HAmatIcon[] PROGMEM = {"mdi:clock-digital"};

@@ -204,8 +204,8 @@ Below are the properties you can utilize in the JSON object. **All keys are opti
 | `noScroll` | boolean | Disables the text scrolling. | false | X | X |
 | `clients` | array of strings | Allows forwarding a notification to other AWTRIX devices. Use the MQTT prefix for MQTT and IP addresses for HTTP. |  |  | X |
 | `scrollSpeed` | integer | Modifies the scroll speed. Enter a percentage value of the original scroll speed. | 100 | X | X |
-| `effect` | string | Shows an [effect](https://blueforcer.github.io/awtrix3/#/effects) as background. The effect can be removed by sending an empty string for effect. |  | X | X |
-| `effectSettings` | json map | Changes color and speed of the [effect](https://blueforcer.github.io/awtrix3/#/effects). |  | X | X |
+| `effect` | string | Shows an [effect](https://metril.github.io/awtrix3/#/effects) as background. The effect can be removed by sending an empty string for effect. |  | X | X |
+| `effectSettings` | json map | Changes color and speed of the [effect](https://metril.github.io/awtrix3/#/effects). |  | X | X |
 | `save` | boolean | Saves your custom app into flash and reloads it after boot. Avoid this for custom apps with high update frequencies because the ESP's flash memory has limited write cycles. |  | X |  |
 | `overlay`| string  | Sets an effect overlay (cannot be used with global overlays). |  | X | X |
 
