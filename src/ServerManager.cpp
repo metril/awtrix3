@@ -234,18 +234,19 @@ void ServerManager_::setup()
         DEBUG_PRINTF("My IP: %d.%d.%d.%d", myIP[0], myIP[1], myIP[2], myIP[3]);
     mws.setAuth(AUTH_USER, AUTH_PASS);
 
-    // Migrate config: if SSL keys are missing, rebuild the file so options render in correct order
+    // Rebuild config on version change so HTML and option order stay current
     if (LittleFS.exists("/DoNotTouch.json"))
     {
         File f = LittleFS.open("/DoNotTouch.json", "r");
         DynamicJsonDocument doc(f.size() * 1.33);
         deserializeJson(doc, f);
         f.close();
-        if (!doc.containsKey("MQTT SSL"))
+        String savedVersion = doc["firmware_version"] | "";
+        if (savedVersion != VERSION)
         {
             LittleFS.remove("/DoNotTouch.json");
             if (DEBUG_MODE)
-                DEBUG_PRINTLN(F("Config migrated: rebuilding for SSL options"));
+                DEBUG_PRINTLN(F("Config rebuilt for new firmware version"));
         }
     }
 
@@ -279,6 +280,7 @@ void ServerManager_::setup()
         mws.addOptionBox("Auth");
         mws.addOption("Auth Username", AUTH_USER);
         mws.addOption("Auth Password", AUTH_PASS);
+        mws.addOption("firmware_version", (String)VERSION, true);
         mws.addHandler("/save", HTTP_POST, saveHandler);
         addHandler();
         udp.begin(localUdpPort);
