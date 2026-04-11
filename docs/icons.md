@@ -11,10 +11,6 @@ To personalize your custom app or notification with your favorite icon, you can 
 
 You can explore and find LaMetric icons at [LaMetric Icon Gallery](https://developer.lametric.com/icons).
 
-### AWTRIX 3 App
-
-With the AWTRIX 3 app, available for both Android and iOS, you gain exclusive access to the official AWTRIX database, featuring over 1800 icons and animations in 8x8 and 32x8 formats. The app also allows you to create your own icons and to upload them directly to your AWTRIX device or to the cloud database.
-
 ### Custom Icons
 
 You can create custom icons using any image editing tool and upload them via the web interface's file browser to the "ICONS" folder. Ensure that the icons adhere to the following specifications:
