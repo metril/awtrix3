@@ -75,7 +75,7 @@ A: Please read the options you have specified below
 - **Firmware Purpose**: This firmware is specifically designed for upgrading an old AWTRIX 2.0. The original AWTRIX 2.0 was built with a Wemos D1 mini (ESP8266), which is not supported by AWTRIX 3.
 - **Upgrade Requirements**: To upgrade, the ESP8266 needs to be replaced with an ESP32 D1 Mini. The ESP32 D1 Mini maintains the same form factor, allowing it to replace the older module on the motherboard directly.
 - **Pinout Compatibility**: The ESP32 D1 Mini uses the same pinout as the old AWTRIX 2.0.
-- **Build Information**: For more details about this build, visit: [AWTRIX 2.0 Build Information](https://awtrixdocs.blueforcer.de/#/en-en/awtrix_family?id=parts-list)
+- **Build Information**: For more details about this build, visit the AWTRIX 2.0 documentation.
 
 #### Q: Why does the Ulanzi TC001 temperature sensor report a high temperature?
 A: The temperature sensor measures the temperature inside the case, which is not very useful for external temperature readings.

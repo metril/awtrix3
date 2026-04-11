@@ -133,7 +133,7 @@ Enhance your AWTRIX 3 experience, exchange ideas, and get inspired. Lets bring o
 No login is necessary, neither for creating new flows. As a creator you will get a link with which you can always edit your flow. Keep it save!  
 You can upload your icons to your flow, and user can copy them directly to their AWTRIX 3 with one click!  
 New flows are regularly moderated.  
-https://flows.blueforcer.de/   
+https://flows.metril.dev/   
     
 
 ## Flow example with Node-RED
