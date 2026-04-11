@@ -233,6 +233,22 @@ void ServerManager_::setup()
     if (DEBUG_MODE)
         DEBUG_PRINTF("My IP: %d.%d.%d.%d", myIP[0], myIP[1], myIP[2], myIP[3]);
     mws.setAuth(AUTH_USER, AUTH_PASS);
+
+    // Migrate config: if SSL keys are missing, rebuild the file so options render in correct order
+    if (LittleFS.exists("/DoNotTouch.json"))
+    {
+        File f = LittleFS.open("/DoNotTouch.json", "r");
+        DynamicJsonDocument doc(f.size() * 1.33);
+        deserializeJson(doc, f);
+        f.close();
+        if (!doc.containsKey("MQTT SSL"))
+        {
+            LittleFS.remove("/DoNotTouch.json");
+            if (DEBUG_MODE)
+                DEBUG_PRINTLN(F("Config migrated: rebuilding for SSL options"));
+        }
+    }
+
     if (isConnected)
     {
         mws.addOptionBox("Network");
