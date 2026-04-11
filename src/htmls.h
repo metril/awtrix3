@@ -67,6 +67,24 @@ function createLametricLink(){const e=document.getElementById("lametric-iconID")
 )EOF";
 
 
+static const char mqtt_ca_html[] PROGMEM = R"EOF(
+<div id="mqtt-ca-section" style="margin-top:10px;">
+  <label><b>CA Certificate</b></label>
+  <p id="mqtt-ca-status" style="font-size:0.9em;color:#888;">Checking...</p>
+  <input type="file" id="mqtt-ca-file" accept=".pem,.crt,.cer" style="display:none;">
+  <div style="display:flex;gap:5px;">
+    <button type="button" class="btn" onclick="document.getElementById('mqtt-ca-file').click()">Upload CA Cert</button>
+    <button type="button" class="btn" id="mqtt-ca-delete" onclick="deleteMqttCa()" style="display:none;">Delete</button>
+  </div>
+</div>
+<script>
+function checkMqttCa(){fetch('/api/mqtt_ca').then(r=>r.text()).then(t=>{var s=document.getElementById('mqtt-ca-status'),d=document.getElementById('mqtt-ca-delete');if(t==='installed'){s.textContent='Custom CA certificate installed';s.style.color='#4CAF50';d.style.display='inline-block';}else{s.textContent='No custom CA (using built-in bundle)';s.style.color='#888';d.style.display='none';}});}
+function deleteMqttCa(){if(confirm('Remove custom CA certificate?')){fetch('/api/mqtt_ca',{method:'DELETE'}).then(()=>checkMqttCa());}}
+document.getElementById('mqtt-ca-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;var fd=new FormData();fd.append('file',f,'mqtt_ca.pem');fetch('/edit',{method:'POST',body:fd}).then(r=>{if(r.ok){checkMqttCa();alert('CA certificate uploaded. Reboot to apply.');}else{alert('Upload failed');}});this.value='';});
+checkMqttCa();
+</script>
+)EOF";
+
 static const char screen_html[] PROGMEM = R"EOF(
 <!DOCTYPE html><html><script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script><head><title>LiveView</title><style>body,#a{margin:0;padding:0;display:flex;background:#000}body{justify-content:center;align-items:center;flex-direction:column;min-height:100vh}#a{position:relative;padding:60px}#a::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:url('https://raw.githubusercontent.com/Blueforcer/awtrix3/main/border.png') no-repeat center;background-size:cover;z-index:2}canvas{position:relative;max-width:100%;max-height:100%;background:#000;z-index:1}.b{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:20px}.b button{width:150px;height:50px;color:#fff;background:#333}</style><script type="module">import{GIFEncoder,quantize,applyPalette}from'https://unpkg.com/gifenc@1.0.3';const c=document.getElementById('c'),d=c.getContext('2d'),w=1052,h=260;c.width=w;c.height=h;let e,f=!1,g=performance.now();function j(){fetch("/api/screen").then(function(a){return a.json()}).then(function(a){d.clearRect(0,0,c.width,c.height);d.fillStyle="#000";for(let b=0;b<8;b++)for(let i=0;i<32;i++){const k=a[b*32+i],l=(k&0xff0000)>>16,m=(k&0x00ff00)>>8,n=k&0x0000ff;d.fillStyle=`rgb(${l},${m},${n})`;d.fillRect(i*33,b*33,29,29)}if(f){const o=performance.now(),p=Math.round((o-g));g=o;const q=d.getImageData(0,0,w,h).data,r="rgb444",s=quantize(q,256,{format:r}),t=applyPalette(q,s,r);e.writeFrame(t,w,h,{palette:s,delay:p})}j()})}document.addEventListener("DOMContentLoaded",function(){j();document.getElementById("h").addEventListener("click",function(){const a=document.createElement("a");a.href=c.toDataURL();a.download='awtrix.png';a.click()});document.getElementById("i").addEventListener("click",function(){const a=new XMLHttpRequest();a.open("POST","/api/nextapp",!0);a.send()});document.getElementById("j").addEventListener("click",function(){const a=new XMLHttpRequest();a.open("POST","/api/previousapp",!0);a.send()});document.getElementById("k").addEventListener("click",async function(){const a=this;if(f){e.finish();const b=e.bytesView();l(b,'awtrix.gif','image/gif');f=!1;a.textContent="Start GIF recording"}else{e=GIFEncoder();g=performance.now();f=!0;a.textContent="Stop GIF recording"}})});function l(b,a,c){const d=b instanceof Blob?b:new Blob([b],{type:c}),e=URL.createObjectURL(d),f=document.createElement("a");f.href=e;f.download=a;f.click()}</script></head><body><div id="a"><canvas id="c"></canvas></div><div class="b"><button id="j"><</button><button id="h">Download PNG</button><button id="k">Start GIF recording</button><button id="i">></button></div></body></html>
 )EOF";

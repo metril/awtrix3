@@ -152,6 +152,19 @@ void addHandler()
                    { mws.webserver->send_P(200, "application/json", DisplayManager.getAppsWithIcon().c_str()); });
     mws.addHandler("/api/settings", HTTP_POST, []()
                    { DisplayManager.setNewSettings(mws.webserver->arg("plain").c_str()); mws.webserver->send(200,F("text/plain"),F("OK")); });
+    mws.addHandler("/api/mqtt_ca", HTTP_GET, []()
+                   {
+                       if (LittleFS.exists("/mqtt_ca.pem"))
+                           mws.webserver->send(200, F("text/plain"), F("installed"));
+                       else
+                           mws.webserver->send(200, F("text/plain"), F("none"));
+                   });
+    mws.addHandler("/api/mqtt_ca", HTTP_DELETE, []()
+                   {
+                       if (LittleFS.exists("/mqtt_ca.pem"))
+                           LittleFS.remove("/mqtt_ca.pem");
+                       mws.webserver->send(200, F("text/plain"), F("OK"));
+                   });
     mws.addHandler("/api/erase", HTTP_ANY, []()
                    { ServerManager.erase();  mws.webserver->send(200,F("text/plain"),F("OK"));delay(200); ESP.restart(); });
     mws.addHandler("/api/resetSettings", HTTP_ANY, []()
@@ -236,6 +249,9 @@ void ServerManager_::setup()
         mws.addOption("Password", MQTT_PASS);
         mws.addOption("Prefix", MQTT_PREFIX);
         mws.addOption("Homeassistant Discovery", HA_DISCOVERY);
+        mws.addOption("MQTT SSL", MQTT_SSL);
+        mws.addOption("MQTT SSL Verify", MQTT_SSL_VERIFY);
+        mws.addHTML(mqtt_ca_html, "mqtt_ca");
         mws.addOptionBox("Time");
         mws.addOption("NTP Server", NTP_SERVER);
         mws.addOption("Timezone", NTP_TZ);
@@ -368,6 +384,10 @@ void ServerManager_::loadSettings()
         MQTT_PREFIX.trim();
         NET_STATIC = doc["Static IP"];
         HA_DISCOVERY = doc["Homeassistant Discovery"];
+        if (doc.containsKey("MQTT SSL"))
+            MQTT_SSL = doc["MQTT SSL"].as<bool>();
+        if (doc.containsKey("MQTT SSL Verify"))
+            MQTT_SSL_VERIFY = doc["MQTT SSL Verify"].as<bool>();
         NET_IP = doc["Local IP"].as<String>();
         NET_GW = doc["Gateway"].as<String>();
         NET_SN = doc["Subnet"].as<String>();

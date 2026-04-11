@@ -206,6 +206,7 @@ public:
      */
     bool disconnect();
     void disableHA();
+    void setClient(Client& client);
     /**
      * This method should be called periodically inside the main loop of the firmware.
      * It's safe to call this method in some interval (like 5ms).

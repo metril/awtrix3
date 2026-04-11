@@ -168,6 +168,11 @@ void HAMqtt::disableHA()
     noHA = true;
 }
 
+void HAMqtt::setClient(Client& client)
+{
+    _mqtt->setClient(client);
+}
+
 void HAMqtt::loop()
 {
     if (_initialized && !_mqtt->loop())

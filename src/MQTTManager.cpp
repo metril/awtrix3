@@ -4,17 +4,23 @@
 #include "ServerManager.h"
 #include <ArduinoHA.h>
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include <ArduinoJson.h>
+#include <LittleFS.h>
 #include "Dictionary.h"
 #include "PeripheryManager.h"
 #include "UpdateManager.h"
 #include "PowerManager.h"
 
+extern const char *rootCACertificate;
+
 const uint16_t PORT = 1883;
 
 WiFiClient espClient;
+WiFiClientSecure espClientSecure;
 HADevice device;
 HAMqtt mqtt(espClient, device, 26);
+static char *mqttCaCertBuf = nullptr;
 
 HALight *Matrix, *Indikator1, *Indikator2, *Indikator3 = nullptr;
 HASelect *BriMode, *transEffect = nullptr;
@@ -466,6 +472,51 @@ void connect()
 
     mqtt.onMessage(onMqttMessage);
     mqtt.onConnected(onMqttConnected);
+
+    if (MQTT_SSL)
+    {
+        if (MQTT_SSL_VERIFY)
+        {
+            if (LittleFS.exists("/mqtt_ca.pem"))
+            {
+                File caFile = LittleFS.open("/mqtt_ca.pem", "r");
+                if (caFile)
+                {
+                    size_t certSize = caFile.size();
+                    if (mqttCaCertBuf)
+                    {
+                        free(mqttCaCertBuf);
+                        mqttCaCertBuf = nullptr;
+                    }
+                    mqttCaCertBuf = (char *)malloc(certSize + 1);
+                    if (mqttCaCertBuf)
+                    {
+                        caFile.readBytes(mqttCaCertBuf, certSize);
+                        mqttCaCertBuf[certSize] = '\0';
+                        espClientSecure.setCACert(mqttCaCertBuf);
+                        if (DEBUG_MODE)
+                            DEBUG_PRINTLN(F("MQTT SSL: using custom CA certificate"));
+                    }
+                    caFile.close();
+                }
+            }
+            else
+            {
+                espClientSecure.setCACert(rootCACertificate);
+                if (DEBUG_MODE)
+                    DEBUG_PRINTLN(F("MQTT SSL: using built-in CA certificate"));
+            }
+        }
+        else
+        {
+            espClientSecure.setInsecure();
+            if (DEBUG_MODE)
+                DEBUG_PRINTLN(F("MQTT SSL: insecure mode (no verification)"));
+        }
+        mqtt.setClient(espClientSecure);
+        if (DEBUG_MODE)
+            DEBUG_PRINTLN(F("MQTT SSL enabled"));
+    }
 
     if (!HA_DISCOVERY)
     {
