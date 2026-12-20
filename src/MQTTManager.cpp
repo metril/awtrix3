@@ -858,6 +858,52 @@ void MQTTManager_::tick()
         previousMillis_Stats = currentMillis_Stats;
         sendStats();
     }
+    streamScreen();
+}
+
+// Push the frame to <prefix>/screen when it changes (max 2 fps, not retained).
+// While the matrix is off, one all-zero frame is sent.
+void MQTTManager_::streamScreen()
+{
+    static unsigned long lastStreamMillis = 0;
+    static uint32_t lastHash = 0;
+    static bool havePublished = false;
+    if (!STREAM_SCREEN || !mqtt.isConnected())
+    {
+        havePublished = false;
+        return;
+    }
+    unsigned long now = millis();
+    if (now - lastStreamMillis < 500)
+        return;
+    lastStreamMillis = now;
+
+    String payload;
+    if (MATRIX_OFF)
+    {
+        payload.reserve(520);
+        payload = "[";
+        for (int i = 0; i < 256; i++)
+        {
+            if (i)
+                payload += ',';
+            payload += '0';
+        }
+        payload += "]";
+    }
+    else
+    {
+        payload = DisplayManager.ledsAsJson();
+    }
+
+    uint32_t hash = 2166136261u; // FNV-1a
+    for (size_t i = 0; i < payload.length(); i++)
+        hash = (hash ^ (uint8_t)payload[i]) * 16777619u;
+    if (havePublished && hash == lastHash)
+        return;
+    lastHash = hash;
+    havePublished = true;
+    publish("screen", payload.c_str());
 }
 
 void MQTTManager_::publish(const char *topic, const char *payload)

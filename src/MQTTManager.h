@@ -18,6 +18,7 @@ public:
     void publish(const char *topic, const char *payload);
     void setCurrentApp(String);
     void sendStats();
+    void streamScreen();
     void sendButton(byte, bool);
     void setIndicatorState(uint8_t indicator, bool state, uint32_t color);
     void beginPublish(const char *topic, unsigned int plength, boolean retained);

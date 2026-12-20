@@ -83,6 +83,7 @@ extern int BRIGHTNESS_PERCENT;
 extern String TEXTCOLOR;
 extern String TIME_FORMAT;
 extern bool AUTO_BRIGHTNESS;
+extern bool STREAM_SCREEN;
 extern bool AP_MODE;
 extern bool MATRIX_OFF;
 extern uint32_t TEXTCOLOR_888;

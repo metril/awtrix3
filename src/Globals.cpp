@@ -254,6 +254,7 @@ void loadSettings()
     Settings.begin("awtrix", false);
     BRIGHTNESS = Settings.getUInt("BRI", 120);
     AUTO_BRIGHTNESS = Settings.getBool("ABRI", false);
+    STREAM_SCREEN = Settings.getBool("SSCR", false);
     UPPERCASE_LETTERS = Settings.getBool("UPPER", true);
     TEXTCOLOR_888 = Settings.getUInt("TCOL", 0xFFFFFF);
     CALENDAR_HEADER_COLOR = Settings.getUInt("CHCOL", 0xFF0000);
@@ -309,6 +310,7 @@ void saveSettings()
     Settings.putUInt("BRI", BRIGHTNESS);
     Settings.putBool("WD", SHOW_WEEKDAY);
     Settings.putBool("ABRI", AUTO_BRIGHTNESS);
+    Settings.putBool("SSCR", STREAM_SCREEN);
     Settings.putBool("BLOCKN", BLOCK_NAVIGATION);
     Settings.putBool("ATRANS", AUTO_TRANSITION);
     Settings.putBool("UPPER", UPPERCASE_LETTERS);
@@ -348,7 +350,7 @@ IPAddress gateway;
 IPAddress subnet;
 IPAddress primaryDNS;
 IPAddress secondaryDNS;
-const char *VERSION = "1.01";
+const char *VERSION = "1.02";
 String MQTT_HOST = "";
 uint16_t MQTT_PORT = 1883;
 String MQTT_USER;
@@ -410,6 +412,7 @@ bool START_ON_MONDAY;
 // Matrix States
 bool AUTO_TRANSITION = false;
 bool AUTO_BRIGHTNESS = true;
+bool STREAM_SCREEN = false;
 bool UPPERCASE_LETTERS = true;
 bool AP_MODE;
 bool MATRIX_OFF;

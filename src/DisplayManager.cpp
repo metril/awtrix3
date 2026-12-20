@@ -2021,6 +2021,7 @@ String DisplayManager_::getSettings()
   StaticJsonDocument<1024> doc;
   doc["MATP"] = !MATRIX_OFF;
   doc["ABRI"] = AUTO_BRIGHTNESS;
+  doc["SSCR"] = STREAM_SCREEN;
   doc["BRI"] = BRIGHTNESS;
   doc["ATRANS"] = AUTO_TRANSITION;
   doc["TCOL"] = TEXTCOLOR_888;
@@ -2122,6 +2123,7 @@ void DisplayManager_::setNewSettings(const char *json)
   GAMMA = doc.containsKey("GAMMA") ? doc["GAMMA"].as<float>() : GAMMA;
   DATE_FORMAT = doc.containsKey("DFORMAT") ? doc["DFORMAT"].as<String>() : DATE_FORMAT;
   AUTO_BRIGHTNESS = doc.containsKey("ABRI") ? doc["ABRI"].as<bool>() : AUTO_BRIGHTNESS;
+  STREAM_SCREEN = doc.containsKey("SSCR") ? doc["SSCR"].as<bool>() : STREAM_SCREEN;
   AUTO_TRANSITION = doc.containsKey("ATRANS") ? doc["ATRANS"].as<bool>() : AUTO_TRANSITION;
   UPPERCASE_LETTERS = doc.containsKey("UPPERCASE") ? doc["UPPERCASE"].as<bool>() : UPPERCASE_LETTERS;
   SHOW_WEEKDAY = doc.containsKey("WD") ? doc["WD"].as<bool>() : SHOW_WEEKDAY;
