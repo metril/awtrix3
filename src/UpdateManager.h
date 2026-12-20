@@ -11,6 +11,7 @@ public:
     static UpdateManager_ &getInstance();
     void setup();
     bool checkUpdate(bool); 
+    bool lastCheckFailed = false; // version file could not be fetched
     void updateFirmware(); 
 };
 

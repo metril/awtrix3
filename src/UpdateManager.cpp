@@ -129,6 +129,7 @@ bool UpdateManager_::checkUpdate(bool withScreen)
         https.end();
     }
 
+    lastCheckFailed = (httpCode != HTTP_CODE_OK);
     if (httpCode == HTTP_CODE_OK) // if version received
     {
         payload.trim();

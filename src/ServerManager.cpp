@@ -210,6 +210,8 @@ void addHandler()
                     if (UpdateManager.checkUpdate(true)){
                         mws.webserver->send(200,F("text/plain"),F("OK"));
                         UpdateManager.updateFirmware();
+                    }else if (UpdateManager.lastCheckFailed){
+                        mws.webserver->send(502,F("text/plain"),F("UpdateCheckFailed"));
                     }else{
                         mws.webserver->send(404,F("text/plain"),"NoUpdateFound");    
                     } });
