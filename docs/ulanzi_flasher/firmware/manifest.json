@@ -1,6 +1,6 @@
 {
   "name": "AWTRIX 3",
-  "version": "1.01",
+  "version": "1.02",
   "home_assistant_domain": "AwtrixLight",
   "new_install_prompt_erase": true,
   "builds": [
