@@ -323,6 +323,17 @@ void ServerManager_::tick()
 {
     mws.run();
 
+    // AP mode never retries Wi-Fi. If nobody is using the AP for 5 min,
+    // reboot so a missed connect at boot (e.g. after OTA) recovers by itself.
+    if (AP_MODE)
+    {
+        static unsigned long apIdleSince = millis();
+        if (WiFi.softAPgetStationNum() > 0)
+            apIdleSince = millis();
+        else if (millis() - apIdleSince > 5UL * 60UL * 1000UL)
+            ESP.restart();
+    }
+
     if (!AP_MODE)
     {
         int packetSize = udp.parsePacket();
